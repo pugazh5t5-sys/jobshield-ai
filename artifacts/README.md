@@ -1,7 +1,8 @@
 # Artifacts
 
-Files in this folder are **generated**, not written by hand. They are produced by
-the training and evaluation scripts.
+Files in this folder are intended to be **generated**, not written by hand.
+The training and evaluation scripts are not present in the current repository
+revision, so these artifacts cannot yet be generated from the checked-in code.
 
 | File | Created by | What it is |
 |---|---|---|
@@ -27,5 +28,6 @@ a `.joblib` file that came from somewhere you do not trust.
 
 ## Current status
 
-**Empty.** No model has been trained yet, so the app currently reports
+**Empty.** No model has been trained yet, and the training/evaluation scripts
+are not implemented in this revision. The app currently reports
 `"model": "unavailable"` at `/health` and shows setup instructions at `/analyze`.
