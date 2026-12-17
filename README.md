@@ -139,7 +139,7 @@ Two deliberate decisions, in plain language:
   quietly get worse with no error message at all. That failure has a name:
   *train/serve skew*.
 
-A fuller diagram lives in `docs/architecture.md`.
+A fuller architecture diagram has not been added yet.
 
 ---
 
@@ -155,7 +155,7 @@ jobshield-ai/
 ├── routes/                 # main, analysis, history, dashboard blueprints
 ├── services/               # prediction status, rules, validation, visitor identity
 ├── database/               # db object + SQLAlchemy tables
-├── ml/                     # text_features, train_model, evaluate_model
+├── ml/                     # text_features only; training/evaluation scripts are not implemented
 ├── data/                   # dataset README + raw/ (never committed)
 ├── artifacts/              # generated model + reports
 ├── templates/              # Jinja2 templates and shared partials
@@ -233,12 +233,15 @@ kaggle datasets download -d shivamb/real-or-fake-fake-jobposting-prediction -p d
 A manual browser download works too - see [data/README.md](data/README.md),
 which also records the source, the licence as found, and the schema.
 
-### Train and evaluate
+### Model training status
 
-```powershell
-python -m ml.train_model              # trains and saves the pipeline into artifacts/
-python -m ml.evaluate_model           # writes the evaluation report and plots
-```
+The training and evaluation entry points are **not implemented in this repository revision**:
+`ml.train_model` and `ml.evaluate_model` do not exist yet. The dataset source,
+licence and schema are also marked unverified in `data/README.md`. Do not run
+the commands from older project notes or treat the model-related dependencies
+as evidence that a trained classifier is available. Phase 2 must first verify
+the dataset terms and schema, then add reproducible training, evaluation and
+inference code with tests before any model can be advertised as operational.
 
 ### Run locally
 
@@ -281,8 +284,9 @@ python -m pytest -q
 7. Choose the decision threshold from cross-validated **training** predictions.
 8. Evaluate **once** on the held-out test set, and save every number.
 
-Full detail, and the real measured results, live in `docs/methodology.md` and
-`artifacts/reports/`.
+The methodology report and measured evaluation results have not been created yet.
+No model metrics should be presented until the training and evaluation workflow
+exists and has produced verifiable artifacts.
 
 ---
 

@@ -31,7 +31,10 @@ def _read_json(path: Path) -> dict[str, Any] | None:
     try:
         if not path.is_file():
             return None
-        return json.loads(path.read_text(encoding="utf-8"))
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        # Valid JSON is not necessarily valid metadata. Treat arrays, strings,
+        # numbers and null as unavailable instead of letting callers crash.
+        return payload if isinstance(payload, dict) else None
     except (OSError, json.JSONDecodeError):
         return None
 
@@ -71,14 +74,14 @@ def get_model_status(artifacts_dir: str | Path) -> dict[str, Any]:
             "version": (metadata or {}).get("model_version"),
         }
 
-    if metadata is None:
+    if metadata is None or not isinstance(metadata.get("model_version"), str) or not metadata["model_version"].strip():
         return {
             "available": False,
             "reason": (
-                f"'{METADATA_FILENAME}' is missing or unreadable, so the model "
-                "version cannot be confirmed."
+                f"'{METADATA_FILENAME}' is missing, unreadable, or has no valid "
+                "model_version, so the model version cannot be confirmed."
             ),
-            "metadata": None,
+            "metadata": metadata,
             "version": None,
         }
 
